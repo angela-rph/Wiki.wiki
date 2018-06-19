@@ -125,8 +125,9 @@ The _**“Actual executable”**_ field show the full executable path.
 #### 3.2.1 Setting up GDB
 
 In the _**“Debugger”**_ tab, scroll to the GDB Client setup field. 
- * Set the **“Executable name”** field to the path of the arm-none-eabi-gdb executable by adding: 
+ * Set the _**“Executable name”**_ field to the path of the arm-none-eabi-gdb executable by adding: 
 `${A.COMPILER.PATH}/arm-none-eabi-gdb`
+
 By now, the “Debugger” tab should look like the following: 
 
 ![Debug-config](https://github.com/angela-rph/Wiki/blob/master/img/Debug-config.png)
