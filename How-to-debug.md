@@ -35,7 +35,7 @@ From the Eclipse main tab, go to _**“Help > Eclipse Marketplace”**_ and sear
 
 Download the Sloeber plugin , follow the recommended instructions and restart Eclipse.
 
-![Note](https://github.com/angela-rph/Wiki/blob/master/img/Note-icon.png)Sloeber is available on different form: the Sloeber Product and Sloeber Plugin.The Sloeber product includes the plugin installation, Eclipse IDE, and other set-ups, whereas the plugin has to be added to existing Eclipse IDE with CDT.
+![Note](https://github.com/angela-rph/Wiki/blob/master/img/Note-icon.png) Sloeber is available on different form: the Sloeber Product and Sloeber Plugin.The Sloeber product includes the plugin installation, Eclipse IDE, and other set-ups, whereas the plugin has to be added to existing Eclipse IDE with CDT.
 
  By now, the main tab should look like the following:
 ![EclipseMP](https://github.com/angela-rph/Wiki/blob/master/img/Sloeber-menu.png)
@@ -79,7 +79,7 @@ From the _**“select code”**_ bar, apply _**“Sample sketch”**_ and then c
 
 ![Arduinoexemple](https://github.com/angela-rph/Wiki/blob/master/img/ArduinoExemple.png)
 
-The STM32 Core provide the GCC ARM Toolchain, so you do not have to download it in order to program your board. 
+![Note](https://github.com/angela-rph/Wiki/blob/master/img/Note-icon.png) As the GCC ARM Toolchain is provided by the STM32 core, you do not have to download it in order to program your board.
 
 Use the _**“Arduino”**_ menu or the upload button on the toolbar to upload your sketch. If the setup is correct, the LED should blink on your board.
 
@@ -93,13 +93,13 @@ Two standard tools are required in order to debug the code:
 +  **GDB, the GNU Debugger**. The STM32 core provides a GDB executable. This executable is located in the arm-none-eabi-gcc binaires folder in your STM32 core package. The path should look like this one: 
 
 _`Eclipse installation path>\eclipse\arduinoPlugin\packages\STM32\tools\arm-none-eabi-gcc\6-2017-q2-update\bin\arm-none-eabi-gdb.exe`_ 
-+  **OpenOCD**, which has been installed in 1.1.1 section. <br>
++  **OpenOCD**, installed in 1.1.1 section. <br>
 ![ImportantIcon](https://github.com/angela-rph/Wiki/blob/master/img/Important-icon.png) Make sure you got this tool correctly installed on your platform before proceeding any further.
 
 ### 3.2 Setting up debug configuration 
 
 From the _**“Run”**_ menu, select _**“Debug Configurations”**_.
-Double-click on **_“GDB OpenOCD Debugging”_** to create a new configuration and set this configuration name.
+Double-click on **_“GDB OpenOCD Debugging”_** to create a new configuration and set the configuration name.
 
 ![OCDMenu](https://github.com/angela-rph/Wiki/blob/master/img/OCDMenu.png)
 
@@ -107,7 +107,7 @@ Move to the _**“Debugger”**_ tab in order to configure OpenOCD and GDB.
 
 #### 3.2.1 Setting up OpenOCD
 
-1. First, set the OpenOCD executable path. If OpenOCD was installed following the recommended instructions from the GNU MCU plug-in install guide (see section 1.1.1), Eclipse should auto detect the latest version of OpenOCD and you should be able to use global variable to define your path. Your  executable path should look like this one : 
+1. First, set the OpenOCD executable path. If OpenOCD was installed following the recommended instructions from the GNU MCU plug-in installation guide (see section 1.1.1), Eclipse should auto detect the latest version of OpenOCD and you should be able to use global variable to define your path. Your  executable path should look like this one : 
 
 `${openocd_path}/${openocd_executable}`
 
@@ -115,7 +115,7 @@ The _**“Actual executable”**_ field show the full executable path.
 
 2. Set the _**“GDB port”**_ to 3333 , the _**“Telnet port”**_ to 4444 and the _**“Tcl port”**_ to 6666.
 
-3. Finally, set the debugger configuration in the _**“Config options”**_ field; specify the script path folder and configuration files (.cfg) related to your MCU. In this case, we use a Nucleo F030R8, so the configuration arguments are : 
+3. Finally, set the debugger configuration in the _**“Config options”**_ field; specify the script path folder and configuration files (.cfg) related to your MCU. In this case, we use a Nucleo F030R8, so the configuration arguments are : <br>
  `-s "${openocd_path}/../scripts"     -f interface/stlink-v2-1.cfg 	 -f target/stm32f0x.cfg`
 
 ![OpenOCD-config](https://github.com/angela-rph/Wiki/blob/master/img/openocd-config.png)
@@ -128,7 +128,7 @@ In the _**“Debugger”**_ tab, scroll to the GDB Client setup field.
  * Set the _**“Executable name”**_ field to the path of the arm-none-eabi-gdb executable by adding: 
 `${A.COMPILER.PATH}/arm-none-eabi-gdb`
 
-By now, the “Debugger” tab should look like the following: 
+By now, the _**“Debugger”**_ tab should look like the following: 
 
 ![Debug-config](https://github.com/angela-rph/Wiki/blob/master/img/Debug-config.png)
 
