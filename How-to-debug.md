@@ -4,13 +4,13 @@
 +	**If you do not have any Eclipse package installed** <br>
 Download Eclipse installer from [Eclipse official](http://eclipse.org/downloads) , choose _**Eclipse IDE for C/C++ Developers**_ and follow the installer instructions . 
 
-![Tips](https://github.com/angela-rph/Wiki/blob/master/img/Tips-icon.png)  Be aware of your Eclipse directory path name, in order to avoid potential issues with Sloeber installation. See troubleshooting section for more information.
-
 + **If you already have an Eclipse packages (Java, Java EE, …) on your system** <br>
-You can install the CDT (C/C++ Development Tooling ) plugin as follow : <br>
-   1) Launch _**Eclipse > Help > Install New Soft.**_<br>
-   2)  In the _“**Work with**”_ section, choose: Oxygen - http://download.eclipse.org/releases/oxygen (depending on your Eclipse packages ven).<br>
-   3)  In the _“**Name**”_ box, expand _“**Programming Language**”_ and choose _**“C/C+ Development Tools > Next > Fin”**_.<br>
+You can install the CDT (C/C++ Development Tooling ) plugin as follow :
+ 1. Launch _**Eclipse > Help > Install New Software.**_<br>
+ 2.  In the _“**Work with**”_ section, choose: Oxygen - http://download.eclipse.org/releases/oxygen (depending on your Eclipse packages version).
+ 3.  In the _“**Name**”_ box, expand _“**Programming Language**”_ and choose _**“C/C+ Development Tools > Next > Finish”**_.<br>
+
+![Tips](https://github.com/angela-rph/Wiki/blob/master/img/Tips-icon.png)  Be aware of your Eclipse directory path name, in order to avoid potential issues with Sloeber installation. See **_Troubleshooting section_** for more information.
 
 **1.1.1.	Install the OpenOCD debugging Eclipse plug-in - GNU MCU Eclipse** 
 
@@ -26,20 +26,24 @@ In the tree view, expand _**“GNU MCU Eclipse {version}”**_ and uncheck all i
 ![EclipseMP](https://github.com/angela-rph/Wiki/blob/master/img/eclipse-MPGNU.png)
 
 To finish the OpenOCD plug in configuration, and for a simpler integration, install OpenOCD binaries by following these [“How to install the OpenOCD binaries”](https://gnu-mcu-eclipse.github.io/openocd/install/ 
-)instructions.
+) instructions.
 
 ###  1.2 - Install Sloeber (The Arduino Eclipse Plugin) 
 From the Eclipse main tab, go to _**“Help > Eclipse Marketplace”**_ and search for _**Sloeber**_.
 
 ![EclipseMP](https://github.com/angela-rph/Wiki/blob/master/img/eclipse-MPSloeber.png)
 
-Download the Sloeber plugin , follow the recommended instructions and restart Eclipse. By now, the main tab should look like the following:
+Download the Sloeber plugin , follow the recommended instructions and restart Eclipse.
+
+![Note](https://github.com/angela-rph/Wiki/blob/master/img/Note-icon.png)Sloeber is available on different form: the Sloeber Product and Sloeber Plugin.The Sloeber product includes the plugin installation, Eclipse IDE, and other set-ups, whereas the plugin has to be added to existing Eclipse IDE with CDT.
+
+ By now, the main tab should look like the following:
 ![EclipseMP](https://github.com/angela-rph/Wiki/blob/master/img/Sloeber-menu.png)
 
 ### 1.3 Install STM32 Cores
 Open _**“Arduino > Preferences”**_.<br>
 In the tree view that pops up, go to _**“Arduino > Third party index url’s”**_ and add the URL for the STM32 support package index file:
-https://raw.githubusercontent.com/fpistm/BoardManagerFiles/splittools/STM32/package_stm_index.json .
+https://raw.githubusercontent.com/stm32duino/BoardManagerFiles/master/STM32/package_stm_index.json.
 
 ![IndexUrl](https://github.com/angela-rph/Wiki/blob/master/img/urlindex-sloeber.png)
 
