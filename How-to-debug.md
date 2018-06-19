@@ -6,7 +6,7 @@ Download Eclipse installer from http://eclipse.org/downloads , choose Eclipse ID
 
 ![Tips](https://github.com/angela-rph/Wiki/blob/master/img/Tips-icon.png)  Be aware of your Eclipse directory path name, in order to avoid potential issues with Sloeber installation. See troubleshooting section for more information.
 
-![EclipseInstaller](https://github.com/angela-rph/Wiki/blob/master/img/Tips-icon.png)
+![EclipseInstaller](https://github.com/angela-rph/Wiki/blob/master/img/eclipse-installer.png)
 
 +	**If you already have an Eclipse packages (Java, Java EE, …) on your system** <br>
 You can install the CDT (C/C++ Development Tooling ) plugin as follow : <br>
