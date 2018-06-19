@@ -134,6 +134,7 @@ By now, the “Debugger” tab should look like the following:
 Move to the _**“Startup”**_ tab, scroll until the _**“Run/Restart Commands”**_ fields and add:<br> 
 `monitor reset halt 
 monitor reset init`<br>
+
 Then go to the _**“Common”**_ tab and check _**“Debug”**_ and _**“Run”**_ in the _**“Display in favorites menu”**_.
 Finally, click on _**“Apply”**_ and _**“Close”**_. 
 
