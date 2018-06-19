@@ -99,46 +99,47 @@ _`Eclipse installation path>\eclipse\arduinoPlugin\packages\STM32\tools\arm-none
 ### 3.2 Setting up debug configuration 
 
 From the _**“Run”**_ menu, select _**“Debug Configurations”**_.
-Double-click on **_“GDB OpenOCD Debugging”_** to create a new configuration and set this configuration name
+Double-click on **_“GDB OpenOCD Debugging”_** to create a new configuration and set this configuration name.
+
 ![OCDMenu](https://github.com/angela-rph/Wiki/blob/master/img/OCDMenu.png)
 
 Move to the _**“Debugger”**_ tab in order to configure OpenOCD and GDB. 
 
 #### 3.2.1 Setting up OpenOCD
+
 1. First, set the OpenOCD executable path. If OpenOCD was installed following the recommended instructions from the GNU MCU plug-in install guide (see section 1.1.1), Eclipse should auto detect the latest version of OpenOCD and you should be able to use global variable to define your path. Your  executable path should look like this one : 
 
 `${openocd_path}/${openocd_executable}`
 
 The _**“Actual executable”**_ field show the full executable path. 
 
-2. Set the _**“GDB port”**_ to 3333 , the _**“Telnet port”**_ to 4444 and the **_“Tcl port” _** to 6666.
+2. Set the _**“GDB port”**_ to 3333 , the _**“Telnet port”**_ to 4444 and the _**“Tcl port”**_ to 6666.
 
-3. Finally, set the debugger configuration in the _**“Config options”**_ field; specify the script path folder and configuration files (.cfg) related to your MCU. In this case, I use the Nucleo F030R8, so my configuration arguments are : 
-
+3. Finally, set the debugger configuration in the _**“Config options”**_ field; specify the script path folder and configuration files (.cfg) related to your MCU. In this case, we use a Nucleo F030R8, so the configuration arguments are : 
  `-s "${openocd_path}/../scripts"     -f interface/stlink-v2-1.cfg 	 -f target/stm32f0x.cfg`
-
-![ImportantIcon](https://github.com/angela-rph/Wiki/blob/master/img/Important-icon.png) Do not forget to replace the config files with the version of the board you are using.
 
 ![OpenOCD-config](https://github.com/angela-rph/Wiki/blob/master/img/openocd-config.png)
 
+![ImportantIcon](https://github.com/angela-rph/Wiki/blob/master/img/Important-icon.png) Do not forget to replace the config files with the version of the board you are using.
+
 #### 3.2.1 Setting up GDB
 
-In the** “Debugger”** tab, scroll to the GDB Client setup field. 
+In the _**“Debugger”**_ tab, scroll to the GDB Client setup field. 
  * Set the **“Executable name”** field to the path of the arm-none-eabi-gdb executable by adding: 
 `${A.COMPILER.PATH}/arm-none-eabi-gdb`
- * By now, the “Debugger” tab should look like the following: 
+By now, the “Debugger” tab should look like the following: 
 
 ![Debug-config](https://github.com/angela-rph/Wiki/blob/master/img/Debug-config.png)
 
-Move to the _**“Startup”**_ tab, scroll until the _**“Run/Restart Commands”**_ fields and add: 
+Move to the _**“Startup”**_ tab, scroll until the _**“Run/Restart Commands”**_ fields and add:<br> 
 `monitor reset halt 
 monitor reset init`
 Then go to the _**“Common”**_ tab and check _**“Debug”**_ and _**“Run”**_ in the _**“Display in favorites menu”**_.
-Finally, click on _**“Apply”**_ and **“Close”**. 
+Finally, click on _**“Apply”**_ and _**“Close”**_. 
 
 ### 3.3 Launching a debug session
 
-Launch the debug session from the _**“Debug”**_ or _**“Run”**_ button in the toolbar.
+Launch the debug session from the _**“Debug”**_ or _**“Run”**_ button in the toolbar.<br>
 If the configuration process runs correctly, you will be able to see the debug capabilities of the chip in the Debug console (number of breakpoints, watchpoints, …).
 
 ![DebugProcess](https://github.com/angela-rph/Wiki/blob/master/img/debugprocess.png)
