@@ -54,17 +54,15 @@ Hit _**“Apply and Close”**_ then re-open the _**“Arduino > Preferences”*
 Select the latest version and hit _**“Apply and Close”**_.
 
 ## 2 - Programming the boards
-Arduino build hooks are currently not supported by Sloeber (See GitHub issue #927), leading to some build issues. In order to avoid this, and before starting a new project, some configurations needs to be done. Open your STM32 core package folder; it might be in your Eclipse installation folder. The path should look like this one: <br>
+/!\ /!\ /!\ /!\ /!\ /!\ /!\ /!\ /!\ /!\ /!\ 
+REWOOOOORKKKKKKKKKK ON GOING
+/!\ /!\ /!\ /!\ /!\ /!\ /!\ /!\ /!\ /!\ /!\ 
 
-_<Eclipse installation path>\eclipse\arduinoPlugin\packages\STM32\hardware\stm32\1.2.0. _
+Now, we are ready to create our first project . 
 
-In this folder, open the platform.txt file and follow carefully these steps   : <br>
--	Find the: “compiler.extra_flags=-mcpu={build.mcu} -mthumb @{build.opt.path}” line. <br>
--	Delete the “ @{build.opt.path} “ part.<br>
--	Save your modification.<br>
--	Relaunch Eclipse. <br>
+![Tips](https://github.com/angela-rph/Wiki/blob/master/img/Tips-icon.png) Make sure your board is correctly connected before go any further.
 
-Now, we are ready to create our first project . There is multiple options to start a new project. 
+There is multiple options to start a new project. 
 
 --> _**Option A:**_ From the _**“Arduino“**_ menu, click on _**“New Sketch”**_. <br>
 --> _**Option B:**_ Click on the new sketch icon directly from the toolbar.<br>
@@ -84,3 +82,16 @@ From the _**“select code”**_ bar, apply _**“Sample sketch”**_ and then c
 The STM32 Core provide the GCC ARM Toolchain, so you do not have to download it in order to program your board. 
 
 Use the _**“Arduino”**_ menu or the upload button on the toolbar to upload your sketch. If the setup is correct, the LED should blink on your board.
+
+## 3 - Debugging Arduino Code
+
+First, make sure your board can work with STLink. The debugger support is currently fully tested with the board supported by the STM32Core (Full list on [board available section](https://github.com/stm32duino/Arduino_Core_STM32#boards-available)). 
+
+### 3.1 Software requirements
+
+Two standard tools are required in order to debug the code: 
++  **GDB, the GNU Debugger**. The STM32 core provides a GDB executable. This executable is located in the arm-none-eabi-gcc binaires folder in your STM32 core package. The path should look like this one: 
+
+_`Eclipse installation path>\eclipse\arduinoPlugin\packages\STM32\tools\arm-none-eabi-gcc\6-2017-q2-update\bin\arm-none-eabi-gdb.exe`_ 
++  **OpenOCD**, which has been installed in 1.1.1 section. <br>
+![ImportantIcon](https://github.com/angela-rph/Wiki/blob/master/img/Important-icon.png) Make sure you got this tool correctly installed on your platform before proceeding any further.
