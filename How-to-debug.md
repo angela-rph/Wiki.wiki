@@ -63,12 +63,8 @@ In this folder, open the platform.txt file and follow carefully these steps   : 
 Now, we are ready to create our first project . There is multiple options to start a new project. 
 
 --> _**Option A:**_ From the _**“Arduino“**_ menu, click on _**“New Sketch”**_. <br>
-![NP1](https://github.com/angela-rph/Wiki/blob/master/img/NP1.png)
-
---> _**Option B:**_ Click on the “XXXXXXXXXXXXXXXXXXXXXXX ” icon directly from the toolbar.<br>
+--> _**Option B:**_ Click on the new sketch icon directly from the toolbar.<br>
 --> _**Option C:**_ From the _**“File > New > Project…”**_ click on _**“Arduino New Sketch”**_ and _**“Next”**_.
-
-![NP2](https://github.com/angela-rph/Wiki/blob/master/img/NP2.png)
 
 Regardless of the chosen method, set your _**“Project name”**_ and the _**“Location”**_ of your project. Then, push the _**“Next”**_ button.
 Complete the Arduino required information (board type, port number …) form and click _**“Next”**_. Do not forget to select the _**“Platform folder”**_ that corresponding to the STM32 Core version previously installed.
