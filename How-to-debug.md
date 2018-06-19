@@ -6,11 +6,8 @@ Download Eclipse installer from http://eclipse.org/downloads , choose Eclipse ID
 
 ![Tips](https://github.com/angela-rph/Wiki/blob/master/img/Tips-icon.png)  Be aware of your Eclipse directory path name, in order to avoid potential issues with Sloeber installation. See troubleshooting section for more information.
 
-![EclipseInstaller](https://github.com/angela-rph/Wiki/blob/master/img/eclipse-installer.png)
-
 +	**If you already have an Eclipse packages (Java, Java EE, …) on your system** <br>
-You can install the CDT (C/C++ Development Tooling ) plugin as follow : <br>
-
+You can install the CDT (C/C++ Development Tooling ) plugin as follow : 
   1.   Launch **Eclipse > Help > Install New Soft.**<br>
   2.   In the “**Work with**” section, choose: Oxygen - http://download.eclipse.org/releases/oxygen (depending on your Eclipse packages ven).<br>
   3.   In the “**Name**” box, expand “**Programming Language**” and choose **“C/C+ Development Tools > Next > Fin”**.<br>
@@ -43,8 +40,6 @@ By now, the main tab should look like the following:
 
 ### 1.3 Install STM32 Cores
 Open **“Arduino > Preferences”**.<br>
-![SloeberPref](https://github.com/angela-rph/Wiki/blob/master/img/preferences-Sloeber.png)
-
 In the tree view that pops up, go to **“Arduino > Third party index url’s”** and add the URL for the STM32 support package index file:
 https://raw.githubusercontent.com/fpistm/BoardManagerFiles/splittools/STM32/package_stm_index.json .
 
@@ -78,7 +73,6 @@ Now, we are ready to create our first project . There is multiple options to sta
 ![NP2](https://github.com/angela-rph/Wiki/blob/master/img/NP2.png)
 
 Regardless of the chosen method, set your **“Project name”** and the **“Location”** of your project. Then, push the **“Next”** button.
-![ArduinoProject](https://github.com/angela-rph/Wiki/blob/master/img/ArduinoProject.png)
 Complete the Arduino required information (board type, port number …) form and click **“Next”**. Do not forget to select the **“Platform folder”** that corresponding to the STM32 Core version previously installed.
 
 ![ProjectConfig](https://github.com/angela-rph/Wiki/blob/master/img/ProjectConfig.png)
@@ -91,4 +85,4 @@ From the **“select code”** bar, apply **“Sample sketch”** and then choos
 
 The STM32 Core provide the GCC ARM Toolchain, so you do not have to download it in order to program your board. 
 
-Use the **“Arduino” **menu or the "XXXXXXXXXXXXXX" button on the toolbar to upload your sketch. If the setup is correct, the LED should blink on your board.
+Use the **“Arduino”** menu or the upload button on the toolbar to upload your sketch. If the setup is correct, the LED should blink on your board.
