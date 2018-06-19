@@ -1,4 +1,4 @@
-# How to debug with Eclipse and Sloeber
+# Using Eclipse and Sloeber
 ## 1 - Software requirements
 ### 1.1 - Install Eclipse C/C++ IDE
 +	**If you do not have any Eclipse package installed** <br>
