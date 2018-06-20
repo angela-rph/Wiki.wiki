@@ -10,14 +10,11 @@ You can install the CDT (C/C++ Development Tooling ) plugin as follow :
  2.  In the _“**Work with**”_ section, choose: Oxygen - http://download.eclipse.org/releases/oxygen (depending on your Eclipse packages version).
  3.  In the _“**Name**”_ box, expand _“**Programming Language**”_ and choose _**“C/C+ Development Tools > Next > Finish”**_.<br>
 
-![Tips](https://github.com/angela-rph/Wiki/blob/master/img/Tips-icon.png)  Be aware of your Eclipse directory path name, in order to avoid potential issues with Sloeber installation. See **_Troubleshooting section_** for more information.
+**1.1.1.	Install OpenOCD from the GNU MCU Eclipse plug-ins** 
 
-**1.1.1.	Install the OpenOCD debugging Eclipse plug-in - GNU MCU Eclipse** 
+The GNU MCU Eclipse plug-ins provide multiple tools based on the GNU toolchains to ease project development. To use Eclipse debugging features, it is necessary to download OpenOCD, an open source software that provides debugging and in-system programming for embedded device.
 
-
-The GNU MCU Eclipse plug-in provides multiple tools based on the GNU toolchains to ease project development. To use the debug features, we need to download OpenOCD, an open source software that provides debugging and in-system programming for embedded device.
-
-Launch Eclipse, go to _**“Help > Eclipse Marketplace”**_ and search for the _**GNU MCU**_. <br>
+Launch Eclipse, go to _**“Help > Eclipse Marketplace”**_ and search for the _**"GNU MCU plug-in"**_. <br>
 
 ![EclipseMP](https://github.com/angela-rph/Wiki/blob/master/img/eclipse-MP.png)
 
@@ -25,24 +22,18 @@ In the tree view, expand _**“GNU MCU Eclipse {version}”**_ and uncheck all i
 
 ![EclipseMP](https://github.com/angela-rph/Wiki/blob/master/img/eclipse-MPGNU.png)
 
-To finish the OpenOCD plug in configuration, and for a simpler integration, install OpenOCD binaries by following these [“How to install the OpenOCD binaries”](https://gnu-mcu-eclipse.github.io/openocd/install/ 
-) instructions.
+To finish the OpenOCD plug-in configuration, and for a simpler integration, install OpenOCD binaries by following the [“How to install the OpenOCD binaries”](https://gnu-mcu-eclipse.github.io/openocd/install/ 
+) tutorial.
 
 ###  1.2 - Install Sloeber (The Arduino Eclipse Plugin) 
-From the Eclipse main tab, go to _**“Help > Eclipse Marketplace”**_ and search for _**Sloeber**_.
-
-![EclipseMP](https://github.com/angela-rph/Wiki/blob/master/img/eclipse-MPSloeber.png)
-
-Download the Sloeber plugin , follow the recommended instructions and restart Eclipse.
-
-![Note](https://github.com/angela-rph/Wiki/blob/master/img/Note-icon.png) Sloeber is available on different form: the Sloeber Product and Sloeber Plugin.The Sloeber product includes the plugin installation, Eclipse IDE, and other set-ups, whereas the plugin has to be added to existing Eclipse IDE with CDT.
-
- By now, the main tab should look like the following:
+From the Eclipse main tab, go to _**“Help > Eclipse Marketplace”**_ and search for _**Sloeber**_. <br>
+Download the _**"Sloeber plugin"**_ , follow the recommended instructions and restart Eclipse. <br>
+By now, the main tab should look like the following:
 ![EclipseMP](https://github.com/angela-rph/Wiki/blob/master/img/Sloeber-menu.png)
 
-### 1.3 Install STM32 Cores
+### 1.3 - Install STM32 Cores
 Open _**“Arduino > Preferences”**_.<br>
-In the tree view that pops up, go to _**“Arduino > Third party index url’s”**_ and add the URL for the STM32 support package index file:
+In the tree view that pops up, go to _**“Arduino > Third party index url’s”**_ and add the STM32 support package URL:
 https://raw.githubusercontent.com/stm32duino/BoardManagerFiles/master/STM32/package_stm_index.json.
 
 ![IndexUrl](https://github.com/angela-rph/Wiki/blob/master/img/urlindex-sloeber.png)
@@ -51,14 +42,24 @@ Hit _**“Apply and Close”**_ then re-open the _**“Arduino > Preferences”*
 
 ![IndexUrl](https://github.com/angela-rph/Wiki/blob/master/img/core-install.png)
 
-Select the latest version and hit _**“Apply and Close”**_.
+Select the latest core version and hit _**“Apply and Close”**_.
 
 ## 2 - Programming the boards
 /!\ /!\ /!\ /!\ /!\ /!\ /!\ /!\ /!\ /!\ /!\ 
-REWOOOOORKKKKKKKKKK ON GOING
+
+Arduino build hooks are currently not supported by Sloeber (See GitHub issue #927), leading to some build issues. In order to avoid this, and before starting a new project, some configurations needs to be done. Open your STM32 core package folder; it might be in your Eclipse installation folder. The path should look like this one:
+ 
+`<Eclipse installation path>\eclipse\arduinoPlugin\packages\STM32\hardware\stm32\1.2.0. `
+
+In this folder, open the _**platform.txt**_ file and follow carefully these steps   : 
+-	Find the: __**“compiler.extra_flags=-mcpu={build.mcu} -mthumb @{build.opt.path}”**__ line.
+-	Delete the **“ @{build.opt.path} “** part.
+-	Save your modification.
+-	Relaunch Eclipse. 
+
 /!\ /!\ /!\ /!\ /!\ /!\ /!\ /!\ /!\ /!\ /!\ 
 
-Now, we are ready to create our first project . 
+Now, let's create our first project . 
 
 ![Tips](https://github.com/angela-rph/Wiki/blob/master/img/Tips-icon.png) Make sure your board is correctly connected before go any further.
 
@@ -66,7 +67,7 @@ There is multiple options to start a new project.
 
 --> _**Option A:**_ From the _**“Arduino“**_ menu, click on _**“New Sketch”**_. <br>
 --> _**Option B:**_ Click on the new sketch icon directly from the toolbar.<br>
---> _**Option C:**_ From the _**“File > New > Project…”**_ click on _**“Arduino New Sketch”**_ and _**“Next”**_.
+--> _**Option C:**_ From the _**“File > New > Project…”**_ click on _**“Arduino New Sketch”**_.
 
 Regardless of the chosen method, set your _**“Project name”**_ and the _**“Location”**_ of your project. Then, push the _**“Next”**_ button.
 Complete the Arduino required information (board type, port number …) form and click _**“Next”**_. Do not forget to select the _**“Platform folder”**_ that corresponding to the STM32 Core version previously installed.
@@ -74,7 +75,7 @@ Complete the Arduino required information (board type, port number …) form and
 ![ProjectConfig](https://github.com/angela-rph/Wiki/blob/master/img/ProjectConfig.png)
 
 From there, you can create your own sketch or use pre-configured examples. <br>
-To evaluate the Eclipse IDE and Sloeber, we will try the _**“Blink”**_ example.<br>
+In this case, we will try the _**“Blink”**_ example.<br>
 From the _**“select code”**_ bar, apply _**“Sample sketch”**_ and then choose _**“Examples > 01.Basics > Blink”**_ and _**“Finish”**_.
 
 ![Arduinoexemple](https://github.com/angela-rph/Wiki/blob/master/img/ArduinoExemple.png)
@@ -107,7 +108,7 @@ Move to the _**“Debugger”**_ tab in order to configure OpenOCD and GDB.
 
 #### 3.2.1 Setting up OpenOCD
 
-1. First, set the OpenOCD executable path. If OpenOCD was installed following the recommended instructions from the GNU MCU plug-in installation guide (see section 1.1.1), Eclipse should auto detect the latest version of OpenOCD and you should be able to use global variable to define your path. Your  executable path should look like this one : 
+1. First, set the OpenOCD executable path. If OpenOCD was installed following the recommended instructions from the GNU MCU plug-in installation guide _(see section 1.1.1)_, Eclipse should auto detect the latest version of OpenOCD and you should be able to use global variable to define your path. Your  executable path should look like this one : 
 
 `${openocd_path}/${openocd_executable}`
 
@@ -133,8 +134,8 @@ By now, the _**“Debugger”**_ tab should look like the following:
 ![Debug-config](https://github.com/angela-rph/Wiki/blob/master/img/Debug-config.png)
 
 Move to the _**“Startup”**_ tab, scroll until the _**“Run/Restart Commands”**_ fields and add:<br> 
-`monitor reset halt 
-monitor reset init`<br>
+`monitor reset halt`<br>
+`monitor reset init`<br>
 
 Then go to the _**“Common”**_ tab and check _**“Debug”**_ and _**“Run”**_ in the _**“Display in favorites menu”**_.
 Finally, click on _**“Apply”**_ and _**“Close”**_. 
