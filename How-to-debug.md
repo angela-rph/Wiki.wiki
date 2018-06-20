@@ -49,7 +49,7 @@ Select the latest core version and hit _**“Apply and Close”**_.
 
 Arduino build hooks are currently not supported by Sloeber (See GitHub issue #927), leading to some build issues. In order to avoid this, and before starting a new project, some configurations needs to be done. Open your STM32 core package folder; it might be in your Eclipse installation folder. The path should look like this one:
  
-`<Eclipse installation path>\eclipse\arduinoPlugin\packages\STM32\hardware\stm32\1.2.0. `
+`<Eclipse installation path>\eclipse\arduinoPlugin\packages\STM32\hardware\stm32\<core version>. `
 
 In this folder, open the _**platform.txt**_ file and follow carefully these steps   : 
 -	Find the: __**“compiler.extra_flags=-mcpu={build.mcu} -mthumb @{build.opt.path}”**__ line.
@@ -93,7 +93,7 @@ First, make sure your board can work with STLink. The debugger support is curren
 Two standard tools are required in order to debug the code: 
 +  **GDB, the GNU Debugger**. The STM32 core provides a GDB executable. This executable is located in the arm-none-eabi-gcc binaires folder in your STM32 core package. The path should look like this one: 
 
-_`Eclipse installation path>\eclipse\arduinoPlugin\packages\STM32\tools\arm-none-eabi-gcc\6-2017-q2-update\bin\arm-none-eabi-gdb.exe`_ 
+_`<Eclipse installation path>\eclipse\arduinoPlugin\packages\STM32\tools\arm-none-eabi-gcc\6-2017-q2-update\bin\arm-none-eabi-gdb.exe`_ 
 +  **OpenOCD**, installed in 1.1.1 section. <br>
 ![ImportantIcon](https://github.com/angela-rph/Wiki/blob/master/img/Important-icon.png) Make sure you got this tool correctly installed on your platform before proceeding any further.
 
@@ -134,8 +134,10 @@ By now, the _**“Debugger”**_ tab should look like the following:
 ![Debug-config](https://github.com/angela-rph/Wiki/blob/master/img/Debug-config.png)
 
 Move to the _**“Startup”**_ tab, scroll until the _**“Run/Restart Commands”**_ fields and add:<br> 
-`monitor reset halt`<br>
-`monitor reset init`<br>
+``` 
+         monitor reset halt
+         monitor reset init
+```
 
 Then go to the _**“Common”**_ tab and check _**“Debug”**_ and _**“Run”**_ in the _**“Display in favorites menu”**_.
 Finally, click on _**“Apply”**_ and _**“Close”**_. 
