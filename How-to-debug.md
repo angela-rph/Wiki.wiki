@@ -45,19 +45,19 @@ Hit _**“Apply and Close”**_ then re-open the _**“Arduino > Preferences”*
 Select the latest core version and hit _**“Apply and Close”**_.
 
 ## 2 - Programming the boards
-/!\ /!\ /!\ /!\ /!\ /!\ /!\ /!\ /!\ /!\ /!\ 
-
-Arduino build hooks are currently not supported by Sloeber (See GitHub issue #927), leading to some build issues. In order to avoid this, and before starting a new project, some configurations needs to be done. Open your STM32 core package folder; it might be in your Eclipse installation folder. The path should look like this one:
+![ImportantIcon](https://github.com/angela-rph/Wiki/blob/master/img/Important-icon.png) 
+Arduino build recipe hooks are currently not supported by Sloeber (See GitHub issue [#927](https://github.com/Sloeber/arduino-eclipse-plugin/issues/927)), leading to some build issues. In order to avoid this, and before starting a new project, some configurations needs to be done. Open your STM32 core package folder; it might be in your Eclipse installation folder. The path should look like this one:
  
 `<Eclipse installation path>\eclipse\arduinoPlugin\packages\STM32\hardware\stm32\<core version>. `
 
-In this folder, open the _**platform.txt**_ file and follow carefully these steps   : 
--	Find the: __**“compiler.extra_flags=-mcpu={build.mcu} -mthumb @{build.opt.path}”**__ line.
--	Delete the **“ @{build.opt.path} “** part.
+In this folder, open the _**platform.txt**_ file and follow **carefully** these steps   : 
+-	Find the: _**“compiler.extra_flags=-mcpu={build.mcu} -mthumb @{build.opt.path}”**_ line.
+-	Delete the _**“ @{build.opt.path} “**_ part.
 -	Save your modification.
 -	Relaunch Eclipse. 
 
-/!\ /!\ /!\ /!\ /!\ /!\ /!\ /!\ /!\ /!\ /!\ 
+Otherwise, you can also get around these issues by using the Sloeber nightly version : open your project properties then go to _**"C/C++ Build > Settings"**_. In the _**Pre-build steps**_ section, fill the **_"Command"_** field with **_"${A.RECIPE.HOOKS.PREBUILD..PATTERN}"_**
+
 
 Now, let's create our first project . 
 
@@ -117,7 +117,7 @@ The _**“Actual executable”**_ field show the full executable path.
 2. Set the _**“GDB port”**_ to 3333 , the _**“Telnet port”**_ to 4444 and the _**“Tcl port”**_ to 6666.
 
 3. Finally, set the debugger configuration in the _**“Config options”**_ field; specify the script path folder and configuration files (.cfg) related to your MCU. In this case, we use a Nucleo F030R8, so the configuration arguments are : <br>
- `-s "${openocd_path}/../scripts"     -f interface/stlink-v2-1.cfg 	 -f target/stm32f0x.cfg`
+ `-s "${openocd_path}/../scripts" -f interface/stlink-v2-1.cfg -f target/stm32f0x.cfg`
 
 ![OpenOCD-config](https://github.com/angela-rph/Wiki/blob/master/img/openocd-config.png)
 
@@ -126,7 +126,8 @@ The _**“Actual executable”**_ field show the full executable path.
 #### 3.2.1 Setting up GDB
 
 In the _**“Debugger”**_ tab, scroll to the GDB Client setup field. 
- * Set the _**“Executable name”**_ field to the path of the arm-none-eabi-gdb executable by adding: 
+ * Set the _**“Executable name”**_ field to the path of the arm-none-eabi-gdb executable by adding:
+ 
 `${A.COMPILER.PATH}/arm-none-eabi-gdb`
 
 By now, the _**“Debugger”**_ tab should look like the following: 
