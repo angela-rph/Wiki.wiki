@@ -101,7 +101,7 @@ Two standard tools are required in order to debug the code:
 <Eclipse installation path>\eclipse\arduinoPlugin\packages\STM32\tools\arm-none-eabi-gcc\6-2017-q2-update\bin\arm-none-eabi-gdb.exe
 ```
 +  **OpenOCD**, installed in 1.1.1 section. <br>
-![ImportantIcon](https://github.com/angela-rph/Wiki/blob/master/img/Important-icon.png) Make sure you got this tool correctly installed on your platform before proceeding any further.
+![ImportantIcon](https://github.com/angela-rph/Wiki/blob/master/img/Important-icon.png) Make sure these tools are correctly installed on your platform before proceeding any further.
 
 ### 3.2 Setting up debug configuration 
 
