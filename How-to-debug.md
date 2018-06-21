@@ -130,7 +130,7 @@ The _**“Actual executable”**_ field show the full executable path.
         -s "${openocd_path}/../scripts" -f interface/stlink-v2-1.cfg -f target/stm32f0x.cfg
 ```
 
-![OpenOCD-config](https://github.com/angela-rph/Wiki/blob/master/img/OpenOCDConfig.png)
+![OpenOCD-config](https://github.com/angela-rph/Wiki/blob/master/img/OCDConfig.png)
 
 ![ImportantIcon](https://github.com/angela-rph/Wiki/blob/master/img/Important-icon.png) Do not forget to replace the config files with the version of the board you are using.
 
