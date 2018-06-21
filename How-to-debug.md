@@ -58,7 +58,9 @@ In this folder, open the _**platform.txt**_ file and follow **carefully** these 
 -	Save your modification.
 -	Relaunch Eclipse. 
 
-Otherwise, you can also get around these issues by using the [Sloeber nightly version](http://eclipse.baeyens.it/nightly.php) : open your project properties then go to _**"C/C++ Build > Settings"**_. In the _**Pre-build steps**_ section, fill the **_"Command"_** field with **_"${A.RECIPE.HOOKS.PREBUILD.1.PATTERN}"_**
+Otherwise, you can also get around these issues by using the [Sloeber nightly version](http://eclipse.baeyens.it/nightly.php) : open _**"Help > Check for updates"**_ and follow the recommended instructions. 
+
+Once the update is completed, relaunch Eclipse then open your project properties and go to _**"C/C++ Build > Settings"**_. In the _**Pre-build steps**_ section, fill the **_"Command"_** field with **_"${A.RECIPE.HOOKS.PREBUILD.1.PATTERN}"_**
 
 
 Now, let's create our first project . 
@@ -88,7 +90,7 @@ Use the _**“Arduino”**_ menu or the upload button on the toolbar to upload y
 
 ## 3 - Debugging Arduino Code
 
-First, make sure your board can work with STLink. The debugger support is currently fully tested with the board supported by the STM32Core (Full list on [board available section](https://github.com/stm32duino/Arduino_Core_STM32#boards-available)). 
+First, make sure your board can work with STLink. The debugger support is currently fully tested with the board supported by the STM32Core (Full list on [boards available section](https://github.com/stm32duino/Arduino_Core_STM32#boards-available)). 
 
 ### 3.1 Software requirements
 
