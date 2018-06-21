@@ -2,11 +2,11 @@
 ## 1 - Software requirements
 ### 1.1 - Install Eclipse C/C++ IDE
 +	**If you do not have any Eclipse package installed** <br>
-Download Eclipse installer from [Eclipse official](http://eclipse.org/downloads) , choose _**Eclipse IDE for C/C++ Developers**_ and follow the installer instructions . 
+Download Eclipse installer from [Eclipse website](http://eclipse.org/downloads) , choose _**Eclipse IDE for C/C++ Developers**_ and follow the installer instructions . 
 
 + **If you already have an Eclipse packages (Java, Java EE, …) on your system** <br>
 You can install the CDT (C/C++ Development Tooling ) plugin as follow :
- 1. Launch _**Eclipse > Help > Install New Software.**_<br>
+ 1. Launch _**"Eclipse > Help > Install New Software".**_<br>
  2.  In the _“**Work with**”_ section, choose: Oxygen - http://download.eclipse.org/releases/oxygen (depending on your Eclipse packages version).
  3.  In the _“**Name**”_ box, expand _“**Programming Language**”_ and choose _**“C/C+ Development Tools > Next > Finish”**_.<br>
 
@@ -58,7 +58,7 @@ In this folder, open the _**platform.txt**_ file and follow **carefully** these 
 -	Save your modification.
 -	Relaunch Eclipse. 
 
-Otherwise, you can also get around these issues by using the Sloeber nightly version : open your project properties then go to _**"C/C++ Build > Settings"**_. In the _**Pre-build steps**_ section, fill the **_"Command"_** field with **_"${A.RECIPE.HOOKS.PREBUILD..PATTERN}"_**
+Otherwise, you can also get around these issues by using the [Sloeber nightly version](http://eclipse.baeyens.it/nightly.php) : open your project properties then go to _**"C/C++ Build > Settings"**_. In the _**Pre-build steps**_ section, fill the **_"Command"_** field with **_"${A.RECIPE.HOOKS.PREBUILD.1.PATTERN}"_**
 
 
 Now, let's create our first project . 
