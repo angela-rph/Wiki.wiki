@@ -62,6 +62,8 @@ Otherwise, you can also get around these issues by using the [Sloeber nightly ve
 
 Once the update is completed, relaunch Eclipse then open your project properties and go to _**"C/C++ Build > Settings"**_. In the _**Pre-build steps**_ section, fill the **_"Command"_** field with **_"${A.RECIPE.HOOKS.PREBUILD.1.PATTERN}"_**
 
+![Note](https://github.com/angela-rph/Wiki/blob/master/img/Note-icon.png) Do not forget to do these steps after each core update
+
 
 Now, let's create our first project . 
 
