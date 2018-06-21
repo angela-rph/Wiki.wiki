@@ -48,7 +48,9 @@ Select the latest core version and hit _**“Apply and Close”**_.
 ![ImportantIcon](https://github.com/angela-rph/Wiki/blob/master/img/Important-icon.png) 
 Arduino build recipe hooks are currently not supported by Sloeber (See GitHub issue [#927](https://github.com/Sloeber/arduino-eclipse-plugin/issues/927)), leading to some build issues. In order to avoid this, and before starting a new project, some configurations needs to be done. Open your STM32 core package folder; it might be in your Eclipse installation folder. The path should look like this one:
  
-`<Eclipse installation path>\eclipse\arduinoPlugin\packages\STM32\hardware\stm32\<core version>. `
+```
+<Eclipse installation path>\eclipse\arduinoPlugin\packages\STM32\hardware\stm32\<core version>. 
+```
 
 In this folder, open the _**platform.txt**_ file and follow **carefully** these steps   : 
 -	Find the: _**“compiler.extra_flags=-mcpu={build.mcu} -mthumb @{build.opt.path}”**_ line.
@@ -93,7 +95,9 @@ First, make sure your board can work with STLink. The debugger support is curren
 Two standard tools are required in order to debug the code: 
 +  **GDB, the GNU Debugger**. The STM32 core provides a GDB executable. This executable is located in the arm-none-eabi-gcc binaires folder in your STM32 core package. The path should look like this one: 
 
-_`<Eclipse installation path>\eclipse\arduinoPlugin\packages\STM32\tools\arm-none-eabi-gcc\6-2017-q2-update\bin\arm-none-eabi-gdb.exe`_ 
+```
+<Eclipse installation path>\eclipse\arduinoPlugin\packages\STM32\tools\arm-none-eabi-gcc\6-2017-q2-update\bin\arm-none-eabi-gdb.exe
+```
 +  **OpenOCD**, installed in 1.1.1 section. <br>
 ![ImportantIcon](https://github.com/angela-rph/Wiki/blob/master/img/Important-icon.png) Make sure you got this tool correctly installed on your platform before proceeding any further.
 
@@ -108,15 +112,19 @@ Move to the _**“Debugger”**_ tab in order to configure OpenOCD and GDB.
 
 #### 3.2.1 Setting up OpenOCD
 
-1. First, set the OpenOCD executable path. If OpenOCD was installed following the recommended instructions from the GNU MCU plug-in installation guide _(see section 1.1.1)_, Eclipse should auto detect the latest version of OpenOCD and you should be able to use global variable to define your path. Your  executable path should look like this one : <br>
-`${openocd_path}/${openocd_executable}`
+1. First, set the OpenOCD executable path. If OpenOCD was installed following the recommended instructions from the GNU MCU plug-in installation guide _(see section 1.1.1)_, Eclipse should auto detect the latest version of OpenOCD and you should be able to use global variable to define your path. Your  executable path should look like this one : 
+```
+        ${openocd_path}/${openocd_executable}
+```
 
 The _**“Actual executable”**_ field show the full executable path. 
 
 2. Set the _**“GDB port”**_ to 3333 , the _**“Telnet port”**_ to 4444 and the _**“Tcl port”**_ to 6666.
 
-3. Finally, set the debugger configuration in the _**“Config options”**_ field; specify the script path folder and configuration files (.cfg) related to your MCU. In this case, we use a Nucleo F030R8, so the configuration arguments are : <br>
- `-s "${openocd_path}/../scripts" -f interface/stlink-v2-1.cfg -f target/stm32f0x.cfg`
+3. Finally, set the debugger configuration in the _**“Config options”**_ field; specify the script path folder and configuration files (.cfg) related to your MCU. In this case, we use a Nucleo F030R8, so the configuration arguments are : 
+```
+        -s "${openocd_path}/../scripts" -f interface/stlink-v2-1.cfg -f target/stm32f0x.cfg
+```
 
 ![OpenOCD-config](https://github.com/angela-rph/Wiki/blob/master/img/openocd-config.png)
 
@@ -125,8 +133,10 @@ The _**“Actual executable”**_ field show the full executable path.
 #### 3.2.1 Setting up GDB
 
 In the _**“Debugger”**_ tab, scroll to the GDB Client setup field. 
- * Set the _**“Executable name”**_ field to the path of the arm-none-eabi-gdb executable by adding:<br>
-`${A.COMPILER.PATH}/arm-none-eabi-gdb`
+ * Set the _**“Executable name”**_ field to the path of the arm-none-eabi-gdb executable by adding:
+```
+         ${A.COMPILER.PATH}/arm-none-eabi-gdb
+```
 
 By now, the _**“Debugger”**_ tab should look like the following: 
 
