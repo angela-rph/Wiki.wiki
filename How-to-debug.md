@@ -108,8 +108,7 @@ Move to the _**“Debugger”**_ tab in order to configure OpenOCD and GDB.
 
 #### 3.2.1 Setting up OpenOCD
 
-1. First, set the OpenOCD executable path. If OpenOCD was installed following the recommended instructions from the GNU MCU plug-in installation guide _(see section 1.1.1)_, Eclipse should auto detect the latest version of OpenOCD and you should be able to use global variable to define your path. Your  executable path should look like this one : 
-
+1. First, set the OpenOCD executable path. If OpenOCD was installed following the recommended instructions from the GNU MCU plug-in installation guide _(see section 1.1.1)_, Eclipse should auto detect the latest version of OpenOCD and you should be able to use global variable to define your path. Your  executable path should look like this one : <br>
 `${openocd_path}/${openocd_executable}`
 
 The _**“Actual executable”**_ field show the full executable path. 
@@ -126,8 +125,7 @@ The _**“Actual executable”**_ field show the full executable path.
 #### 3.2.1 Setting up GDB
 
 In the _**“Debugger”**_ tab, scroll to the GDB Client setup field. 
- * Set the _**“Executable name”**_ field to the path of the arm-none-eabi-gdb executable by adding:
- 
+ * Set the _**“Executable name”**_ field to the path of the arm-none-eabi-gdb executable by adding:<br>
 `${A.COMPILER.PATH}/arm-none-eabi-gdb`
 
 By now, the _**“Debugger”**_ tab should look like the following: 
